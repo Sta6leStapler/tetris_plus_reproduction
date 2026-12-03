@@ -7,6 +7,7 @@ import { InputState } from '../core/GameEngine';
 export class InputHandler {
   private keysDown: Set<string> = new Set();
   private justPressed: Set<string> = new Set();
+  private enabled = false;
 
   private leftHoldFrames = 0;
   private rightHoldFrames = 0;
@@ -21,6 +22,20 @@ export class InputHandler {
     this.onPauseCallback = onPause;
 
     window.addEventListener('keydown', (e) => {
+      if (!this.enabled) return;
+
+      // 入力フォーム（ステージ名・数値・セレクト等）の操作中はゲームキーを無効化
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
       const code = e.code;
       if (
         [
@@ -57,11 +72,22 @@ export class InputHandler {
     });
 
     window.addEventListener('blur', () => {
-      this.keysDown.clear();
-      this.justPressed.clear();
-      this.leftHoldFrames = 0;
-      this.rightHoldFrames = 0;
+      this.clearState();
     });
+  }
+
+  public setEnabled(enabled: boolean): void {
+    this.enabled = enabled;
+    if (!enabled) {
+      this.clearState();
+    }
+  }
+
+  public clearState(): void {
+    this.keysDown.clear();
+    this.justPressed.clear();
+    this.leftHoldFrames = 0;
+    this.rightHoldFrames = 0;
   }
 
   /**

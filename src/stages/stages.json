@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": 1,
+      "world": "egypt",
+      "name": "Stage 1: 黄金の神殿（居眠り＆救出・1マス穴・深穴落下）",
+      "description": "開始前の見渡し時間(2.5秒)の後、教授が左右を見渡してから(LOOK_AROUND)歩き始めます。左の2マス幅の穴で数回反転すると居眠り(SLEEP)し、ミノを被せるとハッと起床(WAKE_UP)して登ります。右へ進むと2マス段差(ノーリアクション落下)と1マス穴通過、最後に最下段への5マス落下(驚愕滞空＆着地痛がり)を経てクリア！",
+      "ceiling": {
+        "initialY": 1,
+        "totalLimitSeconds": 120,
+        "penaltySecondsPerBlock": 2.5
+      },
+      "professor": {
+        "x": 1,
+        "y": 9,
+        "dir": "RIGHT"
+      },
+      "minoFallIntervalFrames": 42,
+      "grid": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "O..O......",
+        "L..L......",
+        "G....O.O..",
+        "GILOZT.S..",
+        "GJTSLOGJ..",
+        "GGIOTLJG..",
+        "GGZSJOIG.."
+      ]
+    },
+    {
+      "id": 2,
+      "world": "egypt",
+      "name": "Stage 2: 宝石の砂時計（ピクセルアート掘削＆3マス以上落下）",
+      "description": "8色のブロックで描かれたカラフルなピクセルアートステージです。中央の隙間(X=4〜5)にミノを入れてラインを消去し、教授を最下段へ導いてください。3マスにまたがる位置でミノを被せた場合は整数座標まで歩いてからよじ登り、足元2マスとも空の場合は落下を優先する挙動も確認できます。",
+      "ceiling": {
+        "initialY": 1,
+        "totalLimitSeconds": 110,
+        "penaltySecondsPerBlock": 2.5
+      },
+      "professor": {
+        "x": 2,
+        "y": 7,
+        "dir": "RIGHT"
+      },
+      "minoFallIntervalFrames": 42,
+      "grid": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "G........G",
+        "G........G",
+        "GILO..OLIG",
+        "GLOZ..ZOLG",
+        "GOZT..TZOG",
+        "GSJI..IJSG",
+        "GG......GG",
+        "GG......GG"
+      ]
+    },
+    {
+      "id": 3,
+      "world": "egypt",
+      "name": "Stage 3: レインボー要塞（パニック高速化＆3/4ライン押し戻し）",
+      "description": "最初から天井が低く(Y=5)、教授との隙間が1マスのため、教授は左右を見渡した直後からパニック状態(PANIC)で高速移動します！落下驚愕モーション(FALL_STARTLE)で教授の当たり判定が上に移動しないため、天井ギリギリで3〜4ライン消しをして教授が落下驚愕しても天井に当たって死ぬことはありません。",
+      "ceiling": {
+        "initialY": 5,
+        "totalLimitSeconds": 60,
+        "penaltySecondsPerBlock": 3.0
+      },
+      "professor": {
+        "x": 1,
+        "y": 7,
+        "dir": "RIGHT"
+      },
+      "minoFallIntervalFrames": 42,
+      "grid": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "G.......G.",
+        "G.......G.",
+        "IILLOOZZT.",
+        "LLOOZZTTJ.",
+        "OOZZTTJJS.",
+        "ZZTTJJSSI.",
+        "GG......GG",
+        "GG......GG"
+      ]
+    }
+  ]
+}

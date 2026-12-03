@@ -1,6 +1,7 @@
 import { Board } from './Board';
 import {
   CellType,
+  DEFAULT_MINO_FALL_INTERVAL,
   MINO_TO_CELL,
   RotationShapeTable,
   TETROMINO_TYPES,
@@ -226,7 +227,7 @@ export class TetrominoManager {
   public generatedCount = 0;
   private lastGeneratedType: TetrominoType | null = null;
 
-  public readonly normalFallInterval = 42;
+  public normalFallInterval = DEFAULT_MINO_FALL_INTERVAL;
   public readonly softDropInterval = 3;
   public lockDelayFrames = 28;
   public maxGroundedRotations = 8;

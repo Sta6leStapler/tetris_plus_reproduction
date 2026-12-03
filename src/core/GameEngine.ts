@@ -3,6 +3,7 @@ import { CeilingTimer } from './CeilingTimer';
 import { Professor } from './Professor';
 import { DEFAULT_SHAPES, TetrominoManager, cloneShapeTable } from './Tetromino';
 import {
+  DEFAULT_MINO_FALL_INTERVAL,
   DEFAULT_TUNING_PARAMS,
   FPS,
   GameSnapshot,
@@ -44,7 +45,11 @@ export class GameEngine {
     customShapes: RotationShapeTable = cloneShapeTable(DEFAULT_SHAPES)
   ) {
     this.stage = JSON.parse(JSON.stringify(stage)) as StageConfig;
-    this.tuningParams = { ...initialParams };
+    this.tuningParams = {
+      ...initialParams,
+      ceilingTotalSeconds: this.stage.totalLimitSeconds,
+      ceilingPenaltySeconds: this.stage.penaltySecondsPerBlock,
+    };
 
     this.board = new Board(
       this.stage.boardWidth,
@@ -56,6 +61,8 @@ export class GameEngine {
       this.tuningParams.minoMaxGroundedRotations,
       customShapes
     );
+    this.tetromino.normalFallInterval =
+      this.stage.minoFallIntervalFrames || DEFAULT_MINO_FALL_INTERVAL;
     this.professor = new Professor(
       this.stage.professorStart.x,
       this.stage.professorStart.y,
@@ -65,8 +72,8 @@ export class GameEngine {
     this.ceiling = new CeilingTimer(
       this.stage.boardHeight,
       this.stage.initialCeilingY,
-      this.tuningParams.ceilingTotalSeconds,
-      this.tuningParams.ceilingPenaltySeconds
+      this.stage.totalLimitSeconds,
+      this.stage.penaltySecondsPerBlock
     );
 
     this.startStageIntro();
@@ -74,10 +81,12 @@ export class GameEngine {
 
   /**
    * ステージを読み込み・リトライする。
-   * リトライするたびに `tetromino.reset()` によって毎回新しいツモ順（1・2個目は同一連続可、3個目以降は直前と異なるミノ）が生成される。
+   * リトライするたびに `tetromino.reset()` によって毎回新しいツモ順（1・2個目は同一連続可、3個目以降は直前のミノと異なるミノ）が生成される。
    */
   public loadStage(stage: StageConfig, skipIntro = false): void {
     this.stage = JSON.parse(JSON.stringify(stage)) as StageConfig;
+    this.tuningParams.ceilingTotalSeconds = this.stage.totalLimitSeconds;
+    this.tuningParams.ceilingPenaltySeconds = this.stage.penaltySecondsPerBlock;
 
     this.frameCount = 0;
     this.linesClearedTotal = 0;
@@ -85,6 +94,8 @@ export class GameEngine {
 
     this.board.reset(this.stage.initialGrid);
     this.tetromino.reset();
+    this.tetromino.normalFallInterval =
+      this.stage.minoFallIntervalFrames || DEFAULT_MINO_FALL_INTERVAL;
     this.tetromino.lockDelayFrames = this.tuningParams.minoLockDelayFrames;
     this.tetromino.maxGroundedRotations = this.tuningParams.minoMaxGroundedRotations;
 
@@ -97,8 +108,8 @@ export class GameEngine {
     this.ceiling = new CeilingTimer(
       this.stage.boardHeight,
       this.stage.initialCeilingY,
-      this.tuningParams.ceilingTotalSeconds,
-      this.tuningParams.ceilingPenaltySeconds
+      this.stage.totalLimitSeconds,
+      this.stage.penaltySecondsPerBlock
     );
 
     this.board.destroyBlocksAtOrAboveCeiling(this.ceiling.currentY);

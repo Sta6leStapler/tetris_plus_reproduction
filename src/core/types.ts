@@ -1,6 +1,15 @@
 export const FPS = 60;
 export const FRAME_TIME_MS = 1000 / FPS;
 
+/** オリジナル『テトリスプラス』準拠の固定盤面サイズ */
+export const BOARD_WIDTH = 10;
+export const BOARD_HEIGHT = 15;
+export const PLAYABLE_HEIGHT = 13;
+export const DEFAULT_MINO_FALL_INTERVAL = 42;
+
+/** オリジナル『テトリスプラス』の遺跡ワールド区分 */
+export type StageWorld = 'egypt' | 'angkor_wat' | 'maya' | 'knossos' | 'atlantis';
+
 /**
  * セル（グリッド）の種類
  * テトリミノの7色（1〜7）と灰色（8）の計8色すべてを初期配置ブロック（ピクセルアート）および操作ミノとして使用可能。
@@ -194,18 +203,20 @@ export type GameStatus =
   | 'EDITING';
 
 /**
- * ステージ設定データ
+ * ステージ設定データ（ランタイム内部表現）
  */
 export interface StageConfig {
   id: number;
+  world?: StageWorld;
   name: string;
   description: string;
-  boardWidth: number;             // 通常 10
-  boardHeight: number;            // 全体高さ（通常 15）
-  playableHeight: number;         // 有効プレイ領域高さ（通常 13 -> 上部2段は初期天井格納領域）
+  boardWidth: number;             // 固定 10
+  boardHeight: number;            // 固定 15
+  playableHeight: number;         // 固定 13（上部2段は初期天井格納領域）
   initialCeilingY: number;        // 初期状態での天井下端のY座標（高さ2ライン分なので y=1 が初期下端）
   totalLimitSeconds: number;      // 最下点到達までの総制限時間（秒）
   penaltySecondsPerBlock: number; // 天井はみ出し破壊1ブロックあたりのペナルティ短縮時間（秒）
+  minoFallIntervalFrames: number; // テトリミノの自然落下間隔（フレーム数）
   professorStart: {
     x: number;                    // 左上X座標 (0〜8)
     y: number;                    // 左上Y座標 (0〜13)
