@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TETRIS PLUS (1996) - Puzzle Mode (Professor Mode)</title>
   </head>
-  <body>
+  <body class="player-view">
     <div class="app-container">
       <!-- =================================================================
            画面 1: 面選択画面（初期表示）
@@ -18,14 +18,6 @@
           <div class="header-actions">
             <button type="button" id="btn-open-tutorial" class="ctrl-btn tutorial-btn">
               📖 遊び方・チュートリアル
-            </button>
-            <button
-              type="button"
-              id="btn-dev-preview-select"
-              class="ctrl-btn dev-toggle-btn dev-only"
-              title="本番（GitHub Pages）でプレイヤーに見える画面をプレビューします"
-            >
-              🛠 開発者モード中（プレイヤー表示に切替）
             </button>
           </div>
         </header>
@@ -54,9 +46,7 @@
 
         <!-- ワールドタブ＆クリア状況フィルタ -->
         <div class="panel-card filter-bar-card">
-          <div id="world-tabs" class="world-tabs">
-            <!-- stageLoader.ts のステージから動的生成 -->
-          </div>
+          <div id="world-tabs" class="world-tabs"></div>
           <div class="status-filter-group">
             <button type="button" class="filter-chip active" data-status-filter="all">
               すべて
@@ -71,9 +61,7 @@
         </div>
 
         <!-- ステージ一覧グリッド -->
-        <div id="stage-grid" class="stage-grid">
-          <!-- JS でステージカードを動的生成 -->
-        </div>
+        <div id="stage-grid" class="stage-grid"></div>
 
         <!-- ページネーション（30面超で自動表示） -->
         <div id="stage-pagination" class="stage-pagination hidden"></div>
@@ -156,7 +144,7 @@
       </section>
 
       <!-- =================================================================
-           画面 3: ゲームプレイ画面
+           画面 3: ゲームプレイ画面（プレイヤー専用）
            ================================================================= -->
       <section id="screen-game" class="screen">
         <header class="app-header">
@@ -173,19 +161,11 @@
             <button type="button" id="btn-prev-stage" class="stage-btn">◀ 前の面</button>
             <button type="button" id="btn-next-stage" class="stage-btn">次の面 ▶</button>
             <button type="button" id="btn-game-tutorial" class="stage-btn">📖 遊び方</button>
-            <button
-              type="button"
-              id="btn-dev-preview-game"
-              class="stage-btn dev-toggle-btn dev-only"
-              title="本番（GitHub Pages）でプレイヤーに見える画面をプレビューします"
-            >
-              👁 プレイヤー画面プレビュー
-            </button>
           </div>
         </header>
 
-        <main id="game-main-layout" class="main-layout">
-          <!-- 左カラム：NEXT表示・操作・配色・（開発専用）回転エディタ＆ステージエディタ -->
+        <main class="main-layout">
+          <!-- 左カラム：NEXT表示・操作・ブロック配色＆グリッド設定 -->
           <aside class="left-panel">
             <div class="panel-card next-card">
               <h2>NEXT MINO</h2>
@@ -206,7 +186,6 @@
               </ul>
             </div>
 
-            <!-- カラーパレット＆画面表示オプション -->
             <div class="panel-card palette-card">
               <h2>ブロック配色 ＆ 画面表示設定</h2>
               <div class="btn-row" style="margin-top: 0; margin-bottom: 8px">
@@ -233,111 +212,6 @@
                   <input type="checkbox" id="chk-show-grid" />
                   <span>背景グリッド・座標番号を表示</span>
                 </label>
-                <label class="toggle-label dev-only" id="dev-hitbox-toggle-wrap">
-                  <input type="checkbox" id="chk-show-hitbox" />
-                  <span>[開発用] 教授の当たり判定枠・頭上ステートを表示</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- [開発者専用] ミノの回転法則 GUI エディタ -->
-            <div class="panel-card rotation-card dev-only">
-              <h2>[開発者専用] ミノ回転法則エディタ</h2>
-              <div class="rot-type-tabs" id="rot-mino-tabs">
-                <button type="button" class="rot-tab active" data-rot-mino="I">I</button>
-                <button type="button" class="rot-tab" data-rot-mino="O">O</button>
-                <button type="button" class="rot-tab" data-rot-mino="T">T</button>
-                <button type="button" class="rot-tab" data-rot-mino="L">L</button>
-                <button type="button" class="rot-tab" data-rot-mino="J">J</button>
-                <button type="button" class="rot-tab" data-rot-mino="S">S</button>
-                <button type="button" class="rot-tab" data-rot-mino="Z">Z</button>
-              </div>
-              <p class="hint-text" style="margin-bottom: 6px">
-                4つの回転状態 (4×4マス) をクリックして回転後の形状・軸位置を編集：
-              </p>
-              <div class="rot-matrices-container" id="rot-matrices-container"></div>
-              <div class="btn-row" style="margin-top: 8px">
-                <button type="button" id="btn-reset-rot-current" class="dbg-btn">
-                  選択中ミノを初期化
-                </button>
-                <button type="button" id="btn-reset-rot-all" class="dbg-btn">
-                  全ミノの回転を初期化
-                </button>
-              </div>
-            </div>
-
-            <!-- [開発者専用] GUIステージエディタ＆保存・読み込みパネル -->
-            <div class="panel-card editor-card dev-only">
-              <h2>[開発者専用] GUI ステージエディタ</h2>
-              <div class="btn-row" style="margin-top: 0; margin-bottom: 8px">
-                <button type="button" id="btn-toggle-edit" class="ctrl-btn warn-btn">
-                  🛠 ステージ編集モード開始
-                </button>
-              </div>
-
-              <div id="editor-controls" class="editor-controls">
-                <p class="hint-text" style="margin-bottom: 6px; text-align: left">
-                  ブラシを選んで盤面をクリック/ドラッグ（教授とブロックの重複配置も可）：
-                </p>
-                <div class="brush-grid" id="editor-brush-list">
-                  <button type="button" class="brush-btn active" data-brush="8">8:灰</button>
-                  <button type="button" class="brush-btn" data-brush="1">1:I(赤)</button>
-                  <button type="button" class="brush-btn" data-brush="2">2:O(黄)</button>
-                  <button type="button" class="brush-btn" data-brush="3">3:S(桃)</button>
-                  <button type="button" class="brush-btn" data-brush="4">4:Z(緑)</button>
-                  <button type="button" class="brush-btn" data-brush="5">5:J(青)</button>
-                  <button type="button" class="brush-btn" data-brush="6">6:L(橙)</button>
-                  <button type="button" class="brush-btn" data-brush="7">7:T(水)</button>
-                  <button type="button" class="brush-btn" data-brush="0">消しゴム</button>
-                  <button type="button" class="brush-btn prof-brush" data-brush="PROF">
-                    教授配置(ブロック保持)
-                  </button>
-                </div>
-
-                <div class="editor-meta-grid">
-                  <label>ステージ名:</label>
-                  <input type="text" id="edit-stage-name" value="カスタムステージ" />
-
-                  <label>教授の初期向き:</label>
-                  <select id="edit-prof-dir">
-                    <option value="RIGHT">RIGHT (右歩き開始)</option>
-                    <option value="LEFT">LEFT (左歩き開始)</option>
-                  </select>
-
-                  <label>初期天井下端 Y:</label>
-                  <input type="number" id="edit-ceiling-y" min="1" max="11" value="1" />
-                </div>
-
-                <div class="btn-row" style="margin-top: 8px">
-                  <button type="button" id="btn-clear-board" class="dbg-btn">盤面全消去</button>
-                  <button type="button" id="btn-save-stage" class="dbg-btn primary-btn">
-                    💾 保存一覧へ追加
-                  </button>
-                </div>
-
-                <div class="saved-stage-box">
-                  <label>保存済みステージ一覧:</label>
-                  <div class="saved-row">
-                    <select id="saved-stage-select"></select>
-                    <button type="button" id="btn-load-saved" class="dbg-btn">読込</button>
-                    <button type="button" id="btn-delete-saved" class="dbg-btn">削除</button>
-                  </div>
-                </div>
-
-                <div class="btn-row" style="margin-top: 6px">
-                  <button type="button" id="btn-export-json" class="dbg-btn">
-                    JSON書き出し
-                  </button>
-                  <button type="button" id="btn-import-json" class="dbg-btn">
-                    JSON読み込み
-                  </button>
-                </div>
-                <input
-                  type="file"
-                  id="file-import-json"
-                  accept=".json,application/json"
-                  style="display: none"
-                />
               </div>
             </div>
           </aside>
@@ -348,7 +222,6 @@
               <canvas id="game-canvas" width="360" height="540" tabindex="0"></canvas>
             </div>
 
-            <!-- クリア / ゲームオーバー時のアクションバー -->
             <div id="game-result-banner" class="result-banner hidden">
               <div id="result-banner-title" class="result-banner-title">🎉 STAGE CLEAR!</div>
               <div id="result-banner-sub" class="result-banner-sub"></div>
@@ -367,206 +240,6 @@
 
             <div id="stage-description" class="stage-desc-box"></div>
           </section>
-
-          <!-- 右カラム：[開発者専用] 全パラメータ調整UI＆リアルタイムデバッグパネル -->
-          <aside class="right-panel dev-only">
-            <div class="panel-card debug-card">
-              <h2>[開発者専用] 全パラメータ調整 (自動保存)</h2>
-              <div class="tuning-grid">
-                <div class="tuning-group-title">▼ ステージ開始・釣り天井・テトリミノ設定</div>
-
-                <label for="param-stageIntroSeconds">開始前見渡し時間:</label>
-                <input type="range" id="param-stageIntroSeconds" min="0" max="5" step="0.5" />
-                <span id="val-stageIntroSeconds" class="param-val">2.5s</span>
-
-                <label for="param-lookAroundFrames">教授キョロキョロ長:</label>
-                <input type="range" id="param-lookAroundFrames" min="0" max="120" step="4" />
-                <span id="val-lookAroundFrames" class="param-val">48f</span>
-
-                <label for="param-ceilingTotalSeconds">天井総制限時間:</label>
-                <input type="range" id="param-ceilingTotalSeconds" min="15" max="300" step="5" />
-                <span id="val-ceilingTotalSeconds" class="param-val">120s</span>
-
-                <label for="param-ceilingPenaltySeconds">天井破壊ペナルティ:</label>
-                <input type="range" id="param-ceilingPenaltySeconds" min="0" max="10" step="0.5" />
-                <span id="val-ceilingPenaltySeconds" class="param-val">2.5s</span>
-
-                <label for="param-minoLockDelayFrames">ミノ固定猶予時間:</label>
-                <input type="range" id="param-minoLockDelayFrames" min="5" max="90" step="1" />
-                <span id="val-minoLockDelayFrames" class="param-val">28f</span>
-
-                <label for="param-minoMaxGroundedRotations">接地中回転上限:</label>
-                <input type="range" id="param-minoMaxGroundedRotations" min="0" max="20" step="1" />
-                <span id="val-minoMaxGroundedRotations" class="param-val">8回</span>
-
-                <div class="tuning-group-title">▼ 教授の移動・めり込み閾値（崖 / ライン消し別）・アクション設定</div>
-
-                <label
-                  for="param-cliffFallOverlapAllowance"
-                  title="教授が歩いて崖（隙間）から落下する際のめり込み判定閾値"
-                >
-                  崖落下めり込み閾値:
-                </label>
-                <input
-                  type="range"
-                  id="param-cliffFallOverlapAllowance"
-                  min="0.1"
-                  max="0.9"
-                  step="0.05"
-                />
-                <span id="val-cliffFallOverlapAllowance" class="param-val">0.55</span>
-
-                <label
-                  for="param-lineClearFallOverlapAllowance"
-                  title="ライン消しによる落下時（および3マスまたがり落下中）のめり込み判定閾値"
-                >
-                  ライン消し落下閾値:
-                </label>
-                <input
-                  type="range"
-                  id="param-lineClearFallOverlapAllowance"
-                  min="0.1"
-                  max="0.9"
-                  step="0.05"
-                />
-                <span id="val-lineClearFallOverlapAllowance" class="param-val">0.55</span>
-
-                <label for="param-walkFramesNormal">通常歩行 (f/マス):</label>
-                <input type="range" id="param-walkFramesNormal" min="4" max="60" step="1" />
-                <span id="val-walkFramesNormal" class="param-val">24f</span>
-
-                <label for="param-walkFramesPanic">パニック歩行 (f/マス):</label>
-                <input type="range" id="param-walkFramesPanic" min="2" max="40" step="1" />
-                <span id="val-walkFramesPanic" class="param-val">12f</span>
-
-                <label for="param-turnFramesNormal">通常壁反転時間 (f):</label>
-                <input type="range" id="param-turnFramesNormal" min="1" max="45" step="1" />
-                <span id="val-turnFramesNormal" class="param-val">14f</span>
-
-                <label for="param-turnFramesPanic">パニック壁反転 (f):</label>
-                <input type="range" id="param-turnFramesPanic" min="1" max="30" step="1" />
-                <span id="val-turnFramesPanic" class="param-val">6f</span>
-
-                <label for="param-climb1Frames">1段登り時間 (f):</label>
-                <input type="range" id="param-climb1Frames" min="4" max="60" step="1" />
-                <span id="val-climb1Frames" class="param-val">20f</span>
-
-                <label for="param-climb2Frames">2段登り時間 (f):</label>
-                <input type="range" id="param-climb2Frames" min="8" max="90" step="1" />
-                <span id="val-climb2Frames" class="param-val">38f</span>
-
-                <label for="param-climbEasingStrength">登り速度の緩急:</label>
-                <input type="range" id="param-climbEasingStrength" min="0" max="1" step="0.05" />
-                <span id="val-climbEasingStrength" class="param-val">0.65</span>
-
-                <label for="param-turnsBeforeSleep">居眠りまでの反転数:</label>
-                <input type="range" id="param-turnsBeforeSleep" min="1" max="10" step="1" />
-                <span id="val-turnsBeforeSleep" class="param-val">4回</span>
-
-                <label for="param-wakeUpFrames">起床モーション (f):</label>
-                <input type="range" id="param-wakeUpFrames" min="4" max="60" step="1" />
-                <span id="val-wakeUpFrames" class="param-val">22f</span>
-
-                <label for="param-fallStartleFrames">3段落下驚愕滞空 (f):</label>
-                <input type="range" id="param-fallStartleFrames" min="2" max="45" step="1" />
-                <span id="val-fallStartleFrames" class="param-val">16f</span>
-
-                <label for="param-fallOuchFrames">着地痛がり時間 (f):</label>
-                <input type="range" id="param-fallOuchFrames" min="2" max="60" step="1" />
-                <span id="val-fallOuchFrames" class="param-val">24f</span>
-              </div>
-              <div class="btn-row" style="margin-top: 8px">
-                <button type="button" id="btn-copy-params" class="dbg-btn primary-btn">
-                  📋 コード用にパラメータをコピー
-                </button>
-                <button type="button" id="btn-reset-params" class="dbg-btn">
-                  デフォルト値に戻す
-                </button>
-              </div>
-            </div>
-
-            <div class="panel-card debug-card">
-              <h2>[開発者専用] REALTIME DEBUG MONITOR (60fps)</h2>
-
-              <div class="event-banner" id="dbg-event-log">ゲーム開始</div>
-
-              <div class="debug-section">
-                <h3>教授 (連続当たり判定 / 2×2) ＆ ミノ状態</h3>
-                <div class="dbg-grid">
-                  <span>現在ステート:</span>
-                  <span id="dbg-prof-state" class="badge">LOOK_AROUND</span>
-                  <span>パニック状態:</span>
-                  <span id="dbg-prof-panic" class="badge">通常 (NORMAL)</span>
-                  <span>連続座標 / 基準マス:</span>
-                  <strong id="dbg-prof-pos">実数(1.00, 9.00)</strong>
-                  <span>向き / 見渡し方向:</span>
-                  <strong id="dbg-prof-dir">RIGHT</strong>
-                  <span>天井との空き高さ:</span>
-                  <strong id="dbg-prof-clearance">空き 7 マス</strong>
-                  <span>2マス隙間反転数:</span>
-                  <strong id="dbg-prof-turns">0 / 4 回</strong>
-                  <span>アクション経過:</span>
-                  <strong id="dbg-prof-timer">0 / 48 f</strong>
-                  <span>よじ登り目標Y:</span>
-                  <strong id="dbg-prof-climb-target">なし</strong>
-                  <span>接地回転 / 固定猶予:</span>
-                  <strong id="dbg-mino-rotations">回転 0/8回 | 固定猶予 0/28f</strong>
-                </div>
-              </div>
-
-              <div class="debug-section">
-                <h3>釣り天井タイマー (2ライン高 / 動的インターバル)</h3>
-                <div class="dbg-grid">
-                  <span>現在天井占有行:</span>
-                  <strong id="dbg-ceiling-y">Y = 0〜1</strong>
-                  <span>最下点までの段数:</span>
-                  <strong id="dbg-ceiling-steps">残り 12 段</strong>
-                  <span>残り総制限時間:</span>
-                  <strong id="dbg-ceiling-total-time" class="highlight-val">120.00 秒</strong>
-                  <span>次降下までの時間:</span>
-                  <strong id="dbg-ceiling-step-time" class="warn-val">10.00 秒</strong>
-                  <span>現在1段インターバル:</span>
-                  <strong id="dbg-ceiling-interval">10.00 秒/段</strong>
-                  <span>天井はみ出し破壊:</span>
-                  <strong id="dbg-ceiling-penalty">0 ブロック分短縮</strong>
-                  <span>3/4ライン押し戻し:</span>
-                  <strong id="dbg-ceiling-pushback">累計 0 段上昇</strong>
-                  <span>累計消去 / 直近:</span>
-                  <span><strong id="dbg-lines-total">0</strong> (<strong id="dbg-lines-last">-</strong>)</span>
-                  <span>ゲーム状態:</span>
-                  <span id="dbg-status" class="badge">STAGE_INTRO</span>
-                </div>
-              </div>
-
-              <div class="debug-section">
-                <h3>仕様検証用クイックトリガー</h3>
-                <div class="dbg-actions">
-                  <button type="button" id="btn-dbg-clear3" class="dbg-btn">
-                    3ライン消し発動 (天井+1段上昇＆再計算)
-                  </button>
-                  <button type="button" id="btn-dbg-clear4" class="dbg-btn">
-                    4ライン消し発動 (天井+2段上昇＆再計算)
-                  </button>
-                  <button type="button" id="btn-dbg-ceiling-down" class="dbg-btn">
-                    天井を1段強制降下 (パニック・起床テスト用)
-                  </button>
-                  <button type="button" id="btn-dbg-prof-rev" class="dbg-btn">
-                    教授の向きを反転
-                  </button>
-                </div>
-                <div class="mino-picker">
-                  <span>NEXT指定:</span>
-                  <button type="button" data-set-mino="I">I</button>
-                  <button type="button" data-set-mino="O">O</button>
-                  <button type="button" data-set-mino="T">T</button>
-                  <button type="button" data-set-mino="L">L</button>
-                  <button type="button" data-set-mino="J">J</button>
-                  <button type="button" data-set-mino="S">S</button>
-                  <button type="button" data-set-mino="Z">Z</button>
-                </div>
-              </div>
-            </div>
-          </aside>
         </main>
       </section>
     </div>

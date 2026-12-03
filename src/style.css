@@ -1109,3 +1109,119 @@ body.player-view .main-layout {
   font-size: 0.8rem;
   color: #d6deeb;
 }
+
+/* ============================================================================
+   開発者スタジオ専用スタイル (dev.html)
+   ============================================================================ */
+.dev-studio-header {
+  border-color: #4f46e5;
+  background: linear-gradient(90deg, #1b1830 0%, var(--panel-bg) 60%);
+}
+
+.dev-nav-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.dev-tab-btn {
+  background: #232a3b;
+  color: var(--text-main);
+  border: 1px solid #415075;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.dev-tab-btn:hover {
+  background: #303b54;
+}
+
+.dev-tab-btn.active {
+  background: #6366f1;
+  border-color: #818cf8;
+  color: #fff;
+}
+
+.dev-link-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dev-editor-layout {
+  display: grid;
+  grid-template-columns: 320px auto 420px;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1160px) {
+  .dev-editor-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+
+#editor-canvas {
+  display: block;
+  border: 2px solid #10131a;
+  cursor: crosshair;
+}
+
+.editor-action-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 380px;
+  max-width: 100%;
+}
+
+.save-disk-btn {
+  background: #059669 !important;
+  border-color: #10b981 !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.dev-meta-grid {
+  grid-template-columns: 130px 1fr;
+  row-gap: 7px;
+}
+
+.dev-meta-grid textarea {
+  background: #1f2637;
+  border: 1px solid #3d4b69;
+  color: #fff;
+  padding: 5px 7px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.json-preview-box {
+  background: #0f131d;
+  border: 1px solid #2b3650;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #b8e994;
+  max-height: 310px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.dev-play-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
